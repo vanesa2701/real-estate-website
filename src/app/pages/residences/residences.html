@@ -1,0 +1,85 @@
+<section class="page-hero" style="background-image: url('/images/02.png')">
+  <div class="page-hero-veil"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-kicker">The collection</p>
+    <h1>Residences</h1>
+    <p class="page-hero-sub">
+      Eighteen homes shaped by terraces, light, and the rhythm of the coast.
+    </p>
+  </div>
+</section>
+
+<section class="intro-narrow" appReveal>
+  <p class="eyebrow">From 42 to 125 m²</p>
+  <h2>
+    A range of residences configured around natural light, panoramic
+    views, and the calm interior life of the tower.
+  </h2>
+  <p class="intro-lead">
+    Apartments are arranged around a central core that ensures efficient
+    vertical circulation and quiet, private corridors. The triangular
+    footprint of the building generates layouts that vary floor by floor —
+    every home has its own orientation and character.
+  </p>
+</section>
+
+<section class="floor-bands" appReveal>
+  <div class="floor-band">
+    <p class="floor-band-label">Ground level</p>
+    <p class="floor-band-text">
+      Commercial spaces, apartment entrance, and ground-floor homes:
+      <strong>42, 45, 48, 49, 67, 85, 85 m²</strong>. A pedestrian base
+      woven into the city.
+    </p>
+  </div>
+  <div class="floor-band">
+    <p class="floor-band-label">Floors 1 — 11</p>
+    <p class="floor-band-text">
+      Standard residential floors. Six apartments per level:
+      <strong>66, 82, 88, 89, 110, 122 m²</strong>, arranged around the
+      central core.
+    </p>
+  </div>
+  <div class="floor-band">
+    <p class="floor-band-label">Floors 12 — 16</p>
+    <p class="floor-band-text">
+      Stepped terrace floors. Five apartments per level:
+      <strong>52, 71, 94, 104, 125 m²</strong>, each with its own private
+      outdoor terrace.
+    </p>
+  </div>
+  <div class="floor-band">
+    <p class="floor-band-label">Rooftop · +62 m</p>
+    <p class="floor-band-text">
+      The crown of the tower, with sweeping panoramic views over Shëngjin
+      and the Adriatic.
+    </p>
+  </div>
+</section>
+
+<section class="filter-bar" appReveal>
+  <button [class.active]="activeFilter() === 'all'" (click)="setFilter('all')">All apartments</button>
+  <button [class.active]="activeFilter() === 'ground'" (click)="setFilter('ground')">Ground level</button>
+  <button [class.active]="activeFilter() === 'mid'" (click)="setFilter('mid')">Floors 1 — 11</button>
+  <button [class.active]="activeFilter() === 'upper'" (click)="setFilter('upper')">Floors 12 — 16</button>
+</section>
+
+<section class="apt-grid" appReveal>
+  @for (apt of visibleApartments; track $index) {
+    <article class="apt-card">
+      <div class="apt-card-head">
+        <p class="apt-size">{{ apt.size }} <span>m²</span></p>
+        <p class="apt-floors">{{ groupLabels[apt.group] }}</p>
+      </div>
+      <a routerLink="/contact" class="apt-link">Request floor plan →</a>
+    </article>
+  }
+</section>
+
+<section class="cta-banner" appReveal>
+  <div class="cta-content">
+    <p class="eyebrow centered">Reserve a residence</p>
+    <h2>Each home is unique. Speak with our sales team to find yours.</h2>
+    <a routerLink="/contact" class="btn-dark">Enquire now</a>
+  </div>
+</section>

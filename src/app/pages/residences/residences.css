@@ -1,0 +1,336 @@
+:host {
+  display: block;
+  --bg: #faf8f5;
+  --ink: #1b1b1b;
+  --muted: #7b736b;
+  --soft: #4f4943;
+  --line: rgba(27, 27, 27, 0.1);
+}
+
+/* ============ PAGE HERO (shared style across inner pages) ============ */
+.page-hero {
+  position: relative;
+  height: 70vh;
+  min-height: 460px;
+  max-height: 720px;
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 28px;
+  overflow: hidden;
+}
+
+.page-hero-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-hero-kicker {
+  margin: 0 0 18px;
+  font-size: 0.7rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.page-hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.page-hero-sub {
+  margin: 24px auto 0;
+  max-width: 560px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  opacity: 0.92;
+  font-weight: 300;
+}
+
+/* ============ Intro ============ */
+.intro-narrow {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 120px 28px 70px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 24px;
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.eyebrow.centered {
+  text-align: center;
+}
+
+.intro-narrow h2 {
+  margin: 0 0 32px;
+  font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.intro-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--soft);
+  max-width: 640px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* ============ Floor bands ============ */
+.floor-bands {
+  width: min(100% - 32px, 1240px);
+  margin: 0 auto;
+  padding: 50px 0 100px;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.floor-band {
+  display: grid;
+  gap: 18px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.4s ease;
+}
+
+.floor-band:hover {
+  padding-left: 16px;
+}
+
+.floor-band-label {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.floor-band-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--soft);
+  font-weight: 300;
+  max-width: 700px;
+}
+
+.floor-band-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ============ Filter ============ */
+.filter-bar {
+  width: min(100% - 32px, 1240px);
+  margin: 0 auto;
+  padding: 0 0 36px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-bar button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  padding: 11px 22px;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.filter-bar button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-bar button.active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* ============ Apt grid ============ */
+.apt-grid {
+  width: min(100% - 32px, 1240px);
+  margin: 0 auto;
+  padding: 0 0 100px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.apt-card {
+  background: var(--bg);
+  padding: 44px 28px;
+  display: grid;
+  gap: 22px;
+  align-content: space-between;
+  min-height: 200px;
+  transition: background 0.4s ease, transform 0.4s ease;
+}
+
+.apt-card:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.apt-card-head {
+  display: grid;
+  gap: 10px;
+}
+
+.apt-size {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.apt-size span {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.65;
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+
+.apt-floors {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.apt-link {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  justify-self: start;
+  transition: gap 0.3s ease, opacity 0.3s ease;
+}
+
+.apt-link:hover {
+  opacity: 0.6;
+}
+
+/* ============ CTA ============ */
+.cta-banner {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 100px 28px;
+  text-align: center;
+}
+
+.cta-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.cta-banner .eyebrow {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.cta-banner h2 {
+  margin: 0 0 40px;
+  font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+  line-height: 1.18;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.btn-dark {
+  display: inline-block;
+  text-decoration: none;
+  background: #ffffff;
+  color: var(--ink);
+  padding: 15px 32px;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1px solid #ffffff;
+  transition: background 0.4s ease, color 0.4s ease, transform 0.3s ease;
+}
+
+.btn-dark:hover {
+  background: transparent;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 720px) {
+  .apt-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .floor-bands .floor-band {
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: baseline;
+  }
+
+  .apt-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

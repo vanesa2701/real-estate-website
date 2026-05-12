@@ -1,0 +1,39 @@
+<nav class="nav-bar" [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+  <div class="nav-inner">
+    <a routerLink="/" class="nav-brand" (click)="closeMenu()">
+      <span class="nav-brand-kicker">Shëngjin</span>
+      <span class="nav-brand-title">Zefiro Terrace</span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      </li>
+      <li><a routerLink="/residences" routerLinkActive="active">Residences</a></li>
+      <li><a routerLink="/architecture" routerLinkActive="active">Architecture</a></li>
+      <li><a routerLink="/location" routerLinkActive="active">Location</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+    </ul>
+
+    <a routerLink="/contact" class="nav-cta" (click)="closeMenu()">Enquire</a>
+
+    <button
+      class="nav-menu-btn"
+      type="button"
+      aria-label="Toggle menu"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-drawer" [class.open]="menuOpen()">
+    <a routerLink="/" (click)="closeMenu()" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/residences" (click)="closeMenu()" routerLinkActive="active">Residences</a>
+    <a routerLink="/architecture" (click)="closeMenu()" routerLinkActive="active">Architecture</a>
+    <a routerLink="/location" (click)="closeMenu()" routerLinkActive="active">Location</a>
+    <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="active">Contact</a>
+  </div>
+</nav>

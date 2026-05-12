@@ -1,0 +1,94 @@
+<section class="contact-hero">
+  <div class="contact-hero-bg" style="background-image: url('/images/01.png')"></div>
+  <div class="contact-hero-veil"></div>
+  <div class="contact-hero-content">
+    <p class="page-hero-kicker">Enquiries</p>
+    <h1>Speak with us</h1>
+    <p class="page-hero-sub">
+      Reach out for a private tour, a brochure, or to learn more about
+      acquiring a residence at Zefiro Terrace.
+    </p>
+  </div>
+</section>
+
+<section class="contact-layout">
+  <aside class="contact-info" appReveal>
+    <div class="info-block">
+      <p class="eyebrow">Sales office</p>
+      <p class="info-text">
+        Rruga Shëngjin · Kune<br>
+        Shëngjin, Lezhë<br>
+        Albania
+      </p>
+    </div>
+    <div class="info-block">
+      <p class="eyebrow">Direct</p>
+      <a href="mailto:sales@zefiroterrace.com" class="info-link">sales&#64;zefiroterrace.com</a>
+      <a href="tel:+355690000000" class="info-link">+355 69 000 0000</a>
+    </div>
+    <div class="info-block">
+      <p class="eyebrow">Hours</p>
+      <p class="info-text">
+        Monday — Saturday<br>
+        09:00 — 19:00
+      </p>
+    </div>
+  </aside>
+
+  <div class="contact-form-wrap" appReveal>
+    @if (!submitted()) {
+      <form class="contact-form" (ngSubmit)="onSubmit()" #f="ngForm">
+        <p class="eyebrow">Send a message</p>
+        <h2>We’d love to hear from you.</h2>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" [(ngModel)]="form.name" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" [(ngModel)]="form.email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" [(ngModel)]="form.phone" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="interest">I’m interested in</label>
+          <select id="interest" name="interest" [(ngModel)]="form.interest">
+            <option>A residence</option>
+            <option>The brochure</option>
+            <option>A private visit</option>
+            <option>Investment information</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" [(ngModel)]="form.message"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="!f.form.valid">Send enquiry</button>
+        <p class="form-note">
+          We treat your information with discretion and will respond within
+          one business day.
+        </p>
+      </form>
+    } @else {
+      <div class="success">
+        <p class="eyebrow">Thank you</p>
+        <h2>Your enquiry has been received.</h2>
+        <p class="success-text">
+          A member of our sales team will reach out shortly. In the meantime,
+          you’re welcome to explore the residences and architecture pages.
+        </p>
+        <button type="button" class="btn-submit" (click)="reset()">Send another</button>
+      </div>
+    }
+  </div>
+</section>

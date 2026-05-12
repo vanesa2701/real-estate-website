@@ -1,0 +1,135 @@
+<section class="hero">
+  <div class="hero-slides">
+    @for (slide of heroSlides; track slide; let i = $index) {
+      <div
+        class="hero-slide"
+        [class.active]="i === activeSlide()"
+        [style.backgroundImage]="'url(' + slide + ')'"
+      ></div>
+    }
+  </div>
+
+  <div class="hero-veil"></div>
+
+  <div class="hero-content">
+    <p class="hero-kicker">Shëngjin · Albania</p>
+    <h1 class="hero-title">
+      <span>Zefiro</span>
+      <span class="hero-title-script">Terrace</span>
+    </h1>
+    <p class="hero-sub">
+      A signature residence rising above the Adriatic — where stepped
+      terraces, warm materials, and Mediterranean light shape a new
+      vocabulary of coastal living.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/residences" class="btn-primary">Discover residences</a>
+      <a routerLink="/architecture" class="btn-ghost">The architecture →</a>
+    </div>
+  </div>
+
+  <button class="hero-arrow left" type="button" (click)="previousSlide()" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M15 18L9 12l6-6"/></svg>
+  </button>
+  <button class="hero-arrow right" type="button" (click)="nextSlide()" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+
+  <div class="hero-dots">
+    @for (slide of heroSlides; track slide; let i = $index) {
+      <button
+        type="button"
+        class="hero-dot"
+        [class.active]="i === activeSlide()"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'Slide ' + (i + 1)"
+      ></button>
+    }
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="intro" appReveal>
+  <p class="eyebrow">An introduction</p>
+  <h2 class="intro-title">
+    Like a vessel rising from the coast, Zefiro Terrace defines a new
+    Adriatic skyline.
+  </h2>
+  <p class="intro-lead">
+    Seventeen floors above Shëngjin, the tower steps back as it ascends — its
+    cascading terraces, textured stone, and expansive glazing creating a
+    quiet dialogue between architecture and sea.
+  </p>
+</section>
+
+<section class="stats" appReveal>
+  <div class="stat">
+    <p class="stat-num">17</p>
+    <p class="stat-label">Floors above ground</p>
+  </div>
+  <div class="stat">
+    <p class="stat-num">13,288<span>m²</span></p>
+    <p class="stat-label">Total built area</p>
+  </div>
+  <div class="stat">
+    <p class="stat-num">42–125<span>m²</span></p>
+    <p class="stat-label">Apartment sizes</p>
+  </div>
+  <div class="stat">
+    <p class="stat-num">+62<span>m</span></p>
+    <p class="stat-label">Rooftop level</p>
+  </div>
+</section>
+
+@for (item of highlights; track item.title; let i = $index) {
+  <section class="highlight" [class.reversed]="i % 2 === 1" appReveal>
+    <div class="highlight-image">
+      <img [src]="item.image" [alt]="item.title" loading="lazy" />
+    </div>
+    <div class="highlight-copy">
+      <p class="eyebrow">{{ item.eyebrow }}</p>
+      <h2>{{ item.title }}</h2>
+      <p class="highlight-text">{{ item.text }}</p>
+      <a [routerLink]="item.link" class="link-arrow">
+        {{ item.linkLabel }}
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+}
+
+<section class="materials" appReveal>
+  <p class="eyebrow centered">A palette of materials</p>
+  <h2 class="materials-title">Honest textures, warm tones, lasting craft.</h2>
+  <div class="materials-grid">
+    <div class="material">
+      <div class="material-swatch swatch-teak"></div>
+      <p class="material-name">Teak</p>
+    </div>
+    <div class="material">
+      <div class="material-swatch swatch-metal"></div>
+      <p class="material-name">Metal panels</p>
+    </div>
+    <div class="material">
+      <div class="material-swatch swatch-concrete"></div>
+      <p class="material-name">Pigmented concrete</p>
+    </div>
+    <div class="material">
+      <div class="material-swatch swatch-burnished"></div>
+      <p class="material-name">Burnished metal</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing" appReveal>
+  <img src="/images/03.png" alt="Zefiro Terrace — full tower" loading="lazy" />
+  <div class="closing-overlay">
+    <p class="eyebrow light">A signature landmark</p>
+    <h2>Architecture that rises like a sculptural mast above the coast.</h2>
+    <a routerLink="/contact" class="btn-primary light">Request brochure</a>
+  </div>
+</section>
